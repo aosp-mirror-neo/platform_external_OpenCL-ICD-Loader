@@ -13,9 +13,8 @@ third_party {
   }
   homepage: "https://github.com/KhronosGroup/OpenCL-ICD-Loader"
   identifier {
-    type: "Archive"
-    value: "https://github.com/KhronosGroup/OpenCL-ICD-Loader"
+    type: "Git"
+    value: "https://github.com/KhronosGroup/OpenCL-ICD-Loader.git"
     version: "b1c57534df7ac82519b04606f51b71fb5d4053c3"
-    primary_source: true
   }
 }
