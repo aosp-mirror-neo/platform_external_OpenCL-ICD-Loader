@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2022 The Khronos Group Inc.
+ * Copyright (c) 2017-2026 The Khronos Group Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -44,7 +44,7 @@ bool khrIcdOsVendorsEnumerateAppPackage(void)
         return ret;
 
     PFN_GetPackagesByPackageFamily pGetPackagesByPackageFamily =
-        (PFN_GetPackagesByPackageFamily)GetProcAddress(h, "GetPackagesByPackageFamily");
+        (PFN_GetPackagesByPackageFamily)(void*)GetProcAddress(h, "GetPackagesByPackageFamily");
     if (!pGetPackagesByPackageFamily)
     {
         KHR_ICD_TRACE("GetProcAddress failed for GetPackagesByPackageFamily\n");
@@ -52,7 +52,7 @@ bool khrIcdOsVendorsEnumerateAppPackage(void)
     }
 
     PFN_GetPackagePathByFullName pGetPackagePathByFullName =
-        (PFN_GetPackagePathByFullName)GetProcAddress(h, "GetPackagePathByFullName");
+        (PFN_GetPackagePathByFullName)(void*)GetProcAddress(h, "GetPackagePathByFullName");
     if (!pGetPackagePathByFullName)
     {
         KHR_ICD_TRACE("GetProcAddress failed for GetPackagePathByFullName\n");

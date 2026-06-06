@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2019 The Khronos Group Inc.
+ * Copyright (c) 2017-2026 The Khronos Group Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,21 +15,12 @@
  *
  * OpenCL is a trademark of Apple Inc. used under license by Khronos.
  */
+#ifndef _ICD_WINDOWS_H_
+#define _ICD_WINDOWS_H_
 
 #include <stdbool.h>
 #include <windows.h>
-
-#ifdef _LP64
-#define PRIDW_PREFIX
-#define PRIUL_PREFIX
-#else
-#define PRIDW_PREFIX "l"
-#define PRIUL_PREFIX "l"
-#endif
-#define PRIuDW PRIDW_PREFIX "u"
-#define PRIxDW PRIDW_PREFIX "x"
-#define PRIuUL PRIUL_PREFIX "u"
-#define PRIxUL PRIUL_PREFIX "x"
+#include "icd_windows_formats.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -43,4 +34,6 @@ const char* getOpenCLRegKeyName(void);
 
 #ifdef __cplusplus
 }
+#endif
+
 #endif
